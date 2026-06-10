@@ -1,0 +1,2649 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="سكنى - منصة الأثاث والأجهزة والصنايعية في المجتمعات العمرانية الجديدة بمصر" />
+  <meta property="og:title" content="سكنى | كل اللي محتاجه لبيتك الجديد" />
+  <title>سكنى | مجتمعك في بيتك</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;900&display=swap');
+
+    /* ── DESIGN TOKENS ── */
+    :root {
+      --primary: #1B4F72;
+      --primary-light: #2471A3;
+      --accent: #F39C12;
+      --accent-light: #F8C471;
+      --success: #27AE60;
+      --purple: #8E44AD;
+      --surface: #F4F6F9;
+      --card-bg: #FFFFFF;
+      --text-primary: #1A1A2E;
+      --text-secondary: #6C757D;
+      --border: #E8ECF0;
+      --wa-green: #25D366;
+      --radius-card: 16px;
+      --radius-pill: 50px;
+      --radius-btn: 10px;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.07);
+      --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.10);
+      --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.13);
+      --transition: 0.25s ease;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--surface);
+      color: var(--text-primary);
+      line-height: 1.7;
+      font-size: 15px;
+      overflow-x: hidden;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    /* ── UTILITIES ── */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+    }
+
+    /* ── HEADER ── */
+    #site-header {
+      position: sticky;
+      top: 0;
+      z-index: 500;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid transparent;
+      transition: all var(--transition);
+      padding: env(safe-area-inset-top) 0 0;
+    }
+
+    #site-header.scrolled {
+      background: rgba(255, 255, 255, 0.97);
+      border-bottom-color: var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 12px;
+    }
+
+    .logo {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .logo-main {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--primary);
+      letter-spacing: -0.5px;
+    }
+
+    .logo-main span {
+      color: var(--accent);
+    }
+
+    .logo-tag {
+      font-size: 10px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* Search bar */
+    .header-search {
+      flex: 1;
+      max-width: 420px;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .header-search input {
+      width: 100%;
+      height: 40px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 0 16px 0 44px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 14px;
+      color: var(--text-primary);
+      transition: border-color var(--transition);
+      outline: none;
+      direction: rtl;
+    }
+
+    .header-search input:focus {
+      border-color: var(--primary);
+    }
+
+    .header-search input::placeholder {
+      color: var(--text-secondary);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      color: var(--text-secondary);
+      font-size: 16px;
+      pointer-events: none;
+    }
+
+    /* Desktop nav */
+    .desktop-nav {
+      display: none;
+    }
+
+    @media (min-width: 768px) {
+      .desktop-nav {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .desktop-nav a {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text-secondary);
+        text-decoration: none;
+        padding: 6px 12px;
+        border-radius: 8px;
+        transition: all var(--transition);
+        white-space: nowrap;
+      }
+
+      .desktop-nav a:hover {
+        color: var(--primary);
+        background: var(--surface);
+      }
+
+      .nav-cta {
+        background: var(--primary) !important;
+        color: #fff !important;
+        border-radius: var(--radius-pill) !important;
+        padding: 6px 18px !important;
+      }
+
+      .nav-cta:hover {
+        background: var(--primary-light) !important;
+      }
+
+      .hamburger {
+        display: none !important;
+      }
+
+      .header-search {
+        display: flex;
+      }
+    }
+
+    /* Hamburger */
+    .hamburger {
+      background: none;
+      border: none;
+      cursor: pointer;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    .hamburger:focus-visible {
+      outline: 2px solid var(--primary);
+    }
+
+    .hamburger-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .hamburger-lines span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--text-primary);
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+
+    .hamburger.open .hamburger-lines span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .hamburger.open .hamburger-lines span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.open .hamburger-lines span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* Mobile search: hide on smallest, show on sm+ */
+    @media (max-width: 767px) {
+      .header-search {
+        display: none;
+      }
+
+      .mobile-search-bar {
+        padding: 8px 16px 12px;
+        display: block;
+      }
+
+      .mobile-search-bar input {
+        width: 100%;
+        height: 40px;
+        background: var(--surface);
+        border: 1.5px solid var(--border);
+        border-radius: var(--radius-pill);
+        padding: 0 16px 0 44px;
+        font-family: 'Cairo', sans-serif;
+        font-size: 14px;
+        outline: none;
+        direction: rtl;
+        color: var(--text-primary);
+      }
+
+      .mobile-search-bar input:focus {
+        border-color: var(--primary);
+      }
+
+      .mobile-search-bar {
+        position: relative;
+      }
+
+      .mobile-search-bar .search-icon {
+        position: absolute;
+        left: 30px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--text-secondary);
+        pointer-events: none;
+      }
+    }
+
+    /* ── DRAWER ── */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 800;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .drawer-backdrop.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: -280px;
+      width: 280px;
+      height: 100vh;
+      height: 100dvh;
+      background: #fff;
+      z-index: 900;
+      transition: right 0.32s cubic-bezier(.4, 0, .2, 1);
+      display: flex;
+      flex-direction: column;
+      padding: 24px 0;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .drawer.open {
+      right: 0;
+    }
+
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 20px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .drawer-close {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 22px;
+      color: var(--text-secondary);
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .drawer-close:focus-visible {
+      outline: 2px solid var(--primary);
+    }
+
+    .drawer-nav {
+      display: flex;
+      flex-direction: column;
+      padding: 16px 0;
+      flex: 1;
+    }
+
+    .drawer-nav a {
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-primary);
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--surface);
+      transition: background var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .drawer-nav a:hover {
+      background: var(--surface);
+      color: var(--primary);
+    }
+
+    .drawer-nav a .icon {
+      font-size: 18px;
+    }
+
+    .drawer-wa-btn {
+      margin: 16px 20px 0;
+      background: var(--wa-green);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-pill);
+      height: 48px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    /* ── HERO ── */
+    #hero {
+      background: linear-gradient(150deg, var(--primary) 0%, #0D2D45 100%);
+      padding: 48px 0 64px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #hero::before {
+      content: '';
+      position: absolute;
+      top: -60px;
+      left: -60px;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: rgba(243, 156, 18, 0.10);
+      pointer-events: none;
+    }
+
+    #hero::after {
+      content: '';
+      position: absolute;
+      bottom: -80px;
+      right: -40px;
+      width: 250px;
+      height: 250px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.04);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      background: rgba(243, 156, 18, 0.2);
+      color: var(--accent-light);
+      border: 1px solid rgba(243, 156, 18, 0.35);
+      border-radius: var(--radius-pill);
+      padding: 6px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      animation: fadeInUp 0.5s ease-out both;
+    }
+
+    .hero-headline {
+      font-size: clamp(24px, 6vw, 42px);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.3;
+      margin-bottom: 16px;
+      animation: fadeInUp 0.6s 0.1s ease-out both;
+    }
+
+    .hero-headline em {
+      color: var(--accent);
+      font-style: normal;
+    }
+
+    .hero-sub {
+      font-size: clamp(14px, 3.5vw, 17px);
+      color: rgba(255, 255, 255, 0.75);
+      margin-bottom: 32px;
+      animation: fadeInUp 0.6s 0.2s ease-out both;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 40px;
+      animation: fadeInUp 0.6s 0.3s ease-out both;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--text-primary);
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 13px 28px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all var(--transition);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-light);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(243, 156, 18, 0.4);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      border-radius: var(--radius-pill);
+      padding: 13px 28px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all var(--transition);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      backdrop-filter: blur(4px);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.22);
+      transform: translateY(-2px);
+    }
+
+    /* Floating preview cards */
+    .hero-cards-row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding: 0 8px 4px;
+      animation: fadeInUp 0.7s 0.4s ease-out both;
+      scrollbar-width: none;
+    }
+
+    .hero-cards-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .hero-mini-card {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 14px;
+      padding: 14px 16px;
+      min-width: 100px;
+      text-align: center;
+      flex-shrink: 0;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .hero-mini-card:nth-child(2) {
+      animation-delay: 0.5s;
+    }
+
+    .hero-mini-card:nth-child(3) {
+      animation-delay: 1s;
+    }
+
+    .hero-mini-card:nth-child(4) {
+      animation-delay: 1.5s;
+    }
+
+    .hero-mini-card .mini-icon {
+      font-size: 24px;
+      margin-bottom: 4px;
+    }
+
+    .hero-mini-card .mini-label {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.85);
+      font-weight: 600;
+    }
+
+    /* Stats row */
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      margin-top: 36px;
+      flex-wrap: wrap;
+      animation: fadeInUp 0.7s 0.5s ease-out both;
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 12px 24px;
+      border-left: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .stat-item:last-child {
+      border-left: none;
+    }
+
+    .stat-num {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.65);
+      font-weight: 500;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ── CATEGORIES ── */
+    #categories {
+      padding: 52px 0 24px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .section-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: clamp(20px, 5vw, 30px);
+      font-weight: 900;
+      color: var(--text-primary);
+    }
+
+    .section-sub {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-top: 6px;
+    }
+
+    .categories-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .categories-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+      }
+    }
+
+    .cat-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-card);
+      padding: 22px 18px;
+      cursor: pointer;
+      border: 2px solid transparent;
+      box-shadow: var(--shadow-sm);
+      transition: all var(--transition);
+      position: relative;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .cat-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+
+    .cat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .cat-card.active {
+      border-color: currentColor;
+    }
+
+    .cat-card[data-cat="furniture"] {
+      --cat-color: var(--primary);
+    }
+
+    .cat-card[data-cat="appliances"] {
+      --cat-color: var(--accent);
+    }
+
+    .cat-card[data-cat="lighting"] {
+      --cat-color: var(--purple);
+    }
+
+    .cat-card[data-cat="workers"] {
+      --cat-color: var(--success);
+    }
+
+    .cat-card.active {
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .cat-icon {
+      font-size: 32px;
+      margin-bottom: 10px;
+      display: block;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+    }
+
+    .cat-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .cat-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: color-mix(in srgb, var(--cat-color) 12%, transparent);
+      color: var(--cat-color);
+      margin-bottom: 10px;
+    }
+
+    .cat-count {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .cat-arrow {
+      position: absolute;
+      top: 50%;
+      left: 16px;
+      transform: translateY(-50%);
+      font-size: 18px;
+      color: var(--text-secondary);
+      transition: transform var(--transition), color var(--transition);
+    }
+
+    .cat-card:hover .cat-arrow {
+      transform: translateY(-50%) translateX(-4px);
+      color: var(--cat-color);
+    }
+
+    .cat-card.active .cat-arrow {
+      color: var(--cat-color);
+    }
+
+    /* Color strips */
+    .cat-strip {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--cat-color);
+      border-radius: 0 var(--radius-card) var(--radius-card) 0;
+    }
+
+    /* ── LISTINGS ── */
+    #listings {
+      padding: 8px 0 52px;
+    }
+
+    .listings-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .listings-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .result-count {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .listings-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .listings-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+      }
+    }
+
+    @media (min-width: 900px) {
+      .listings-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+    }
+
+    @media (min-width: 1200px) {
+      .listings-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .listing-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-sm);
+      border: 1.5px solid var(--border);
+      overflow: hidden;
+      transition: all var(--transition);
+      display: flex;
+      flex-direction: column;
+      animation: fadeInUp 0.4s ease-out both;
+    }
+
+    .listing-card:hover {
+      transform: translateY(-3px) scale(1.01);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary);
+    }
+
+    /* Staggered animation */
+    .listing-card:nth-child(1) {
+      animation-delay: 0.05s;
+    }
+
+    .listing-card:nth-child(2) {
+      animation-delay: 0.1s;
+    }
+
+    .listing-card:nth-child(3) {
+      animation-delay: 0.15s;
+    }
+
+    .listing-card:nth-child(4) {
+      animation-delay: 0.2s;
+    }
+
+    .listing-card:nth-child(5) {
+      animation-delay: 0.25s;
+    }
+
+    .listing-card:nth-child(6) {
+      animation-delay: 0.3s;
+    }
+
+    .listing-card:nth-child(7) {
+      animation-delay: 0.35s;
+    }
+
+    .listing-card:nth-child(8) {
+      animation-delay: 0.4s;
+    }
+
+    .listing-img {
+      height: 160px;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    @media (min-width: 768px) {
+      .listing-img {
+        height: 185px;
+      }
+    }
+
+    .listing-img-inner {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .listing-img-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .listing-card:hover .listing-img-inner img {
+      transform: scale(1.07);
+    }
+
+    .listing-img-inner.furniture {
+      background: linear-gradient(135deg, #EBF5FB, #D6EAF8);
+    }
+
+    .listing-img-inner.appliances {
+      background: linear-gradient(135deg, #FEF9E7, #FDEBD0);
+    }
+
+    .listing-img-inner.lighting {
+      background: linear-gradient(135deg, #F5EEF8, #E8DAEF);
+    }
+
+    .listing-img-inner.workers {
+      background: linear-gradient(135deg, #EAFAF1, #D5F5E3);
+    }
+
+    /* View image overlay */
+    .img-view-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.25s ease;
+      z-index: 2;
+    }
+
+    .listing-img:hover .img-view-overlay {
+      background: rgba(0, 0, 0, 0.35);
+    }
+
+    .img-view-btn {
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--primary);
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 6px 14px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: all 0.25s ease;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .listing-img:hover .img-view-btn {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── IMAGE MODAL ── */
+    #img-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 9000;
+      background: rgba(0, 0, 0, 0.88);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    #img-modal.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    #img-modal .modal-inner {
+      position: relative;
+      max-width: 90vw;
+      max-height: 85vh;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      transform: scale(0.9);
+      transition: transform 0.3s ease;
+    }
+
+    #img-modal.open .modal-inner {
+      transform: scale(1);
+    }
+
+    #img-modal img {
+      display: block;
+      max-width: 90vw;
+      max-height: 80vh;
+      object-fit: contain;
+      border-radius: 16px;
+    }
+
+    #img-modal .modal-close {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(0, 0, 0, 0.6);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+    }
+
+    #img-modal .modal-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
+      color: #fff;
+      padding: 20px 16px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+      border-radius: 0 0 16px 16px;
+    }
+
+    #img-modal .modal-wa-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--wa-green);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 8px 18px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+      text-decoration: none;
+    }
+
+    /* ── UPLOAD FIELD ── */
+    .upload-area {
+      border: 2px dashed var(--border);
+      border-radius: var(--radius-btn);
+      padding: 18px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: all var(--transition);
+      background: var(--surface);
+      position: relative;
+    }
+
+    .upload-area:hover,
+    .upload-area.dragover {
+      border-color: var(--primary);
+      background: rgba(27, 79, 114, 0.04);
+    }
+
+    .upload-area input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .upload-icon {
+      font-size: 28px;
+      margin-bottom: 6px;
+    }
+
+    .upload-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .upload-hint {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 3px;
+    }
+
+    .upload-preview {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .upload-thumb {
+      position: relative;
+      width: 70px;
+      height: 70px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid var(--border);
+    }
+
+    .upload-thumb img,
+    .upload-thumb video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .upload-thumb .remove-thumb {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      background: rgba(0, 0, 0, 0.6);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 18px;
+      height: 18px;
+      font-size: 11px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    .upload-file-name {
+      font-size: 12px;
+      color: var(--success);
+      font-weight: 600;
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .listing-cond-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .cond-new {
+      background: #E8F8F0;
+      color: var(--success);
+    }
+
+    .cond-used {
+      background: #FEF5E7;
+      color: var(--accent);
+    }
+
+    .cond-service {
+      background: #EAF2FF;
+      color: #2E86C1;
+    }
+
+    .listing-body {
+      padding: 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .listing-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .listing-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .cat-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .cat-pill.furniture {
+      background: #EBF5FB;
+      color: var(--primary);
+    }
+
+    .cat-pill.appliances {
+      background: #FEF5E7;
+      color: #D35400;
+    }
+
+    .cat-pill.lighting {
+      background: #F5EEF8;
+      color: var(--purple);
+    }
+
+    .cat-pill.workers {
+      background: #EAFAF1;
+      color: var(--success);
+    }
+
+    .listing-location {
+      font-size: 11px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .listing-stars {
+      color: var(--accent);
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+
+    .listing-rating {
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .listing-price {
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--primary);
+      margin-top: auto;
+      padding-top: 4px;
+    }
+
+    .price-call {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .wa-card-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      height: 42px;
+      background: var(--wa-green);
+      color: #fff;
+      border: none;
+      border-radius: 0 0 var(--radius-card) var(--radius-card);
+      font-family: 'Cairo', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background var(--transition);
+      margin-top: 10px;
+    }
+
+    .wa-card-btn:hover {
+      background: #1DA851;
+    }
+
+    .wa-card-btn:focus-visible {
+      outline: 2px solid var(--primary);
+    }
+
+    .wa-card-btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* Empty state */
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 52px 24px;
+    }
+
+    .empty-icon {
+      font-size: 48px;
+      margin-bottom: 12px;
+    }
+
+    .empty-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .empty-sub {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+
+    /* ── REQUEST FORM ── */
+    #request-form-section {
+      padding: 52px 0;
+      background: linear-gradient(160deg, var(--primary) 0%, #0D2D45 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #request-form-section::before {
+      content: '';
+      position: absolute;
+      top: -100px;
+      right: -100px;
+      width: 350px;
+      height: 350px;
+      border-radius: 50%;
+      background: rgba(243, 156, 18, 0.08);
+      pointer-events: none;
+    }
+
+    .form-wrapper {
+      position: relative;
+      z-index: 2;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .form-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .form-title {
+      font-size: clamp(20px, 5vw, 28px);
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .form-sub {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .form-card {
+      background: rgba(255, 255, 255, 0.97);
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    @media (min-width: 480px) {
+      .form-card {
+        padding: 36px 36px;
+      }
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 480px) {
+      .form-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .field-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .required-star {
+      color: #E74C3C;
+    }
+
+    .field-input,
+    .field-select,
+    .field-textarea {
+      font-family: 'Cairo', sans-serif;
+      font-size: 14px;
+      color: var(--text-primary);
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-btn);
+      padding: 11px 14px;
+      outline: none;
+      width: 100%;
+      transition: border-color var(--transition), box-shadow var(--transition);
+      direction: rtl;
+    }
+
+    .field-input:focus,
+    .field-select:focus,
+    .field-textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(27, 79, 114, 0.12);
+      background: #fff;
+    }
+
+    .field-input.error,
+    .field-select.error,
+    .field-textarea.error {
+      border-color: #E74C3C;
+      box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.12);
+    }
+
+    .field-textarea {
+      resize: vertical;
+      min-height: 90px;
+      line-height: 1.6;
+    }
+
+    .field-error {
+      font-size: 12px;
+      color: #E74C3C;
+      font-weight: 600;
+      display: none;
+    }
+
+    .field-error.show {
+      display: block;
+    }
+
+    .form-submit-btn {
+      width: 100%;
+      height: 52px;
+      background: var(--wa-green);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-pill);
+      font-family: 'Cairo', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 8px;
+      box-shadow: 0 4px 16px rgba(37, 211, 102, 0.35);
+    }
+
+    .form-submit-btn:hover {
+      background: #1DA851;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(37, 211, 102, 0.45);
+    }
+
+    .form-submit-btn:active {
+      transform: translateY(0);
+    }
+
+    .form-submit-btn.loading {
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .form-submit-btn.loading::after {
+      content: '';
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid rgba(255, 255, 255, 0.4);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0D1B2A;
+      color: rgba(255, 255, 255, 0.7);
+      padding: 48px 0 32px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      margin-bottom: 32px;
+    }
+
+    @media (min-width: 768px) {
+      .footer-grid {
+        grid-template-columns: 1.5fr 1fr 1fr;
+      }
+    }
+
+    .footer-logo .logo-main {
+      color: #fff;
+      font-size: 24px;
+    }
+
+    .footer-logo .logo-main span {
+      color: var(--accent);
+    }
+
+    .footer-logo .logo-tag {
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    .footer-about {
+      font-size: 13px;
+      margin-top: 10px;
+      line-height: 1.8;
+    }
+
+    .footer-trust {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .footer-trust-icon {
+      color: var(--success);
+      font-size: 16px;
+    }
+
+    .footer-col-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 14px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.65);
+      transition: color var(--transition);
+    }
+
+    .footer-links a:hover {
+      color: #fff;
+    }
+
+    .footer-wa-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--wa-green);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      margin-top: 12px;
+      transition: all var(--transition);
+    }
+
+    .footer-wa-link:hover {
+      background: #1DA851;
+      transform: translateY(-2px);
+    }
+
+    .footer-divider {
+      border: none;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 24px;
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+    }
+
+    .footer-copy {
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    .footer-made {
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    /* ── FLOATING WHATSAPP ── */
+    #wa-float {
+      position: fixed;
+      bottom: calc(24px + env(safe-area-inset-bottom));
+      left: 24px;
+      z-index: 9999;
+    }
+
+    .wa-float-btn {
+      width: 60px;
+      height: 60px;
+      background: var(--wa-green);
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(37, 211, 102, 0.5);
+      transition: transform var(--transition);
+      position: relative;
+    }
+
+    .wa-float-btn:hover {
+      transform: scale(1.08);
+    }
+
+    .wa-float-btn:hover+.wa-tooltip {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .wa-float-btn:focus-visible {
+      outline: 3px solid var(--wa-green);
+      outline-offset: 3px;
+    }
+
+    .wa-float-btn svg {
+      width: 30px;
+      height: 30px;
+    }
+
+    .wa-pulse {
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 2px solid var(--wa-green);
+      animation: waPulse 2s ease-out infinite;
+    }
+
+    .wa-pulse-2 {
+      animation-delay: 1s;
+    }
+
+    @keyframes waPulse {
+      0% {
+        transform: scale(1);
+        opacity: 0.7;
+      }
+
+      100% {
+        transform: scale(1.6);
+        opacity: 0;
+      }
+    }
+
+    .wa-tooltip {
+      position: absolute;
+      bottom: calc(100% + 10px);
+      left: 0;
+      background: #1A1A2E;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 8px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition);
+    }
+
+    .wa-tooltip::after {
+      content: '';
+      position: absolute;
+      top: 100%;
+      left: 20px;
+      border: 5px solid transparent;
+      border-top-color: #1A1A2E;
+    }
+
+    /* ── UTILITY ANIMATIONS ── */
+    .fade-in {
+      animation: fadeInUp 0.4s ease-out both;
+    }
+
+    /* Focus visible */
+    :focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    /* Smooth transitions for grid changes */
+    .listings-grid.transitioning {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .listings-grid.visible {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ════════════════════════════════════════
+  STICKY HEADER
+════════════════════════════════════════ -->
+  <header id="site-header" role="banner">
+    <div class="container">
+      <div class="header-inner">
+
+        <a href="#" class="logo" aria-label="سكنى - الصفحة الرئيسية">
+          <span class="logo-main">سكنى <span>|</span> Sakny</span>
+          <span class="logo-tag">مجتمعك في بيتك</span>
+        </a>
+
+        <div class="header-search" role="search">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input type="search" id="main-search" placeholder="ابحث عن أثاث، أجهزة، عمال..."
+            aria-label="ابحث في المنتجات والخدمات" autocomplete="off" />
+        </div>
+
+        <nav class="desktop-nav" aria-label="التنقل الرئيسي">
+          <a href="#hero">الرئيسية</a>
+          <a href="#categories" data-filter="furniture">أثاث</a>
+          <a href="#categories" data-filter="appliances">أجهزة</a>
+          <a href="#categories" data-filter="lighting">إضاءة</a>
+          <a href="#categories" data-filter="workers">صنايعية</a>
+          <a href="#request-form-section" class="nav-cta">اطلب خدمة</a>
+        </nav>
+
+        <button class="hamburger" id="hamburger-btn" aria-label="فتح القائمة" aria-expanded="false"
+          aria-controls="mobile-drawer">
+          <div class="hamburger-lines" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+        </button>
+
+      </div>
+    </div>
+    <!-- Mobile search bar -->
+    <div class="mobile-search-bar" role="search">
+      <span class="search-icon" aria-hidden="true">🔍</span>
+      <input type="search" id="mobile-search" placeholder="ابحث عن أثاث، أجهزة، عمال..."
+        aria-label="ابحث في المنتجات والخدمات" autocomplete="off" />
+    </div>
+  </header>
+
+  <!-- ════════════════════════════════════════
+  MOBILE DRAWER
+════════════════════════════════════════ -->
+  <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+  <nav class="drawer" id="mobile-drawer" aria-label="القائمة الجانبية" aria-hidden="true" role="dialog">
+    <div class="drawer-header">
+      <a href="#" class="logo" tabindex="-1">
+        <span class="logo-main">سكنى <span>|</span> Sakny</span>
+        <span class="logo-tag">مجتمعك في بيتك</span>
+      </a>
+      <button class="drawer-close" id="drawer-close-btn" aria-label="إغلاق القائمة">✕</button>
+    </div>
+    <div class="drawer-nav">
+      <a href="#hero" class="drawer-link"><span class="icon">🏠</span> الرئيسية</a>
+      <a href="#categories" class="drawer-link" data-filter="furniture"><span class="icon">🛋️</span> أثاث المنزل</a>
+      <a href="#categories" class="drawer-link" data-filter="appliances"><span class="icon">🔌</span> أجهزة كهربائية</a>
+      <a href="#categories" class="drawer-link" data-filter="lighting"><span class="icon">💡</span> إضاءات حديثة</a>
+      <a href="#categories" class="drawer-link" data-filter="workers"><span class="icon">🔧</span> صنايعية وعمال</a>
+    </div>
+    <a href="https://wa.me/201129724884" target="_blank" rel="noopener" class="drawer-wa-btn">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="white">
+        <path
+          d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+      </svg>
+      تواصل معنا على واتساب
+    </a>
+  </nav>
+
+  <!-- ════════════════════════════════════════
+  HERO
+════════════════════════════════════════ -->
+  <section id="hero" aria-label="القسم الرئيسي">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-eyebrow">🏡 منصة المجتمعات العمرانية الأولى في مصر</div>
+        <h1 class="hero-headline">
+          كل اللي محتاجه لـ<em>بيتك الجديد</em>...<br>في مكان واحد
+        </h1>
+        <p class="hero-sub">أثاث | أجهزة كهربائية | إضاءة | صنايعية موثوقين</p>
+        <div class="hero-ctas">
+          <a href="#categories" class="btn-primary">تصفح المنتجات ←</a>
+          <a href="#request-form-section" class="btn-secondary">اطلب خدمة مخصصة</a>
+        </div>
+        <div class="hero-cards-row" aria-hidden="true">
+          <div class="hero-mini-card">
+            <div class="mini-icon">🛋️</div>
+            <div class="mini-label">أثاث</div>
+          </div>
+          <div class="hero-mini-card">
+            <div class="mini-icon">🔌</div>
+            <div class="mini-label">أجهزة</div>
+          </div>
+          <div class="hero-mini-card">
+            <div class="mini-icon">💡</div>
+            <div class="mini-label">إضاءة</div>
+          </div>
+          <div class="hero-mini-card">
+            <div class="mini-icon">🔧</div>
+            <div class="mini-label">صنايعية</div>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-num">500+</div>
+            <div class="stat-label">منتج متاح</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">200+</div>
+            <div class="stat-label">صنايعي معتمد</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">1000+</div>
+            <div class="stat-label">ساكن موثوق</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════
+  CATEGORIES
+════════════════════════════════════════ -->
+  <section id="categories" aria-label="الفئات">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">استعرض حسب الفئة</div>
+        <h2 class="section-title">إيه اللي محتاجه؟</h2>
+        <p class="section-sub">اضغط على أي فئة لتصفح العروض المتاحة</p>
+      </div>
+      <div class="categories-grid" role="list">
+
+        <button class="cat-card" data-cat="furniture" role="listitem" aria-pressed="false"
+          aria-label="أثاث المنزل - جديد ومستعمل">
+          <div class="cat-strip"></div>
+          <span class="cat-icon" aria-hidden="true">🛋️</span>
+          <div class="cat-title">أثاث المنزل</div>
+          <div class="cat-badge">جديد ومستعمل</div>
+          <div class="cat-count">4 إعلانات متاحة</div>
+          <span class="cat-arrow" aria-hidden="true">←</span>
+        </button>
+
+        <button class="cat-card" data-cat="appliances" role="listitem" aria-pressed="false"
+          aria-label="أجهزة كهربائية - مضمون الجودة">
+          <div class="cat-strip"></div>
+          <span class="cat-icon" aria-hidden="true">🔌</span>
+          <div class="cat-title">أجهزة كهربائية</div>
+          <div class="cat-badge">مضمون الجودة</div>
+          <div class="cat-count">4 إعلانات متاحة</div>
+          <span class="cat-arrow" aria-hidden="true">←</span>
+        </button>
+
+        <button class="cat-card" data-cat="lighting" role="listitem" aria-pressed="false"
+          aria-label="إضاءات حديثة - ديكور عصري">
+          <div class="cat-strip"></div>
+          <span class="cat-icon" aria-hidden="true">💡</span>
+          <div class="cat-title">إضاءات حديثة</div>
+          <div class="cat-badge">ديكور عصري</div>
+          <div class="cat-count">2 إعلانات متاحة</div>
+          <span class="cat-arrow" aria-hidden="true">←</span>
+        </button>
+
+        <button class="cat-card" data-cat="workers" role="listitem" aria-pressed="false"
+          aria-label="صنايعية وعمال - معتمدين ومتاحين">
+          <div class="cat-strip"></div>
+          <span class="cat-icon" aria-hidden="true">🔧</span>
+          <div class="cat-title">صنايعية وعمال</div>
+          <div class="cat-badge">معتمدين ومتاحين</div>
+          <div class="cat-count">2 إعلانات متاحة</div>
+          <span class="cat-arrow" aria-hidden="true">←</span>
+        </button>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════
+  LISTINGS
+════════════════════════════════════════ -->
+  <section id="listings" aria-label="الإعلانات">
+    <div class="container">
+      <div class="listings-header">
+        <h2 class="listings-title" id="listings-title">جميع الإعلانات</h2>
+        <span class="result-count" id="result-count" aria-live="polite"></span>
+      </div>
+      <div class="listings-grid visible" id="listings-grid" aria-label="قائمة الإعلانات">
+        <!-- JS will populate -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════
+  REQUEST FORM
+════════════════════════════════════════ -->
+  <section id="request-form-section" aria-label="طلب خدمة مخصصة">
+    <div class="container">
+      <div class="form-wrapper">
+        <div class="form-header">
+          <h2 class="form-title">مش لاقي اللي محتاجه؟<br>اطلبه دلوقتي 👇</h2>
+          <p class="form-sub">أخبرنا بطلبك وهنوصلك بأقرب مزود خدمة على طول</p>
+        </div>
+        <div class="form-card">
+          <div id="service-form" novalidate>
+            <div class="form-grid">
+
+              <div class="field-group">
+                <label class="field-label" for="f-name">
+                  اسمك <span class="required-star" aria-hidden="true">*</span>
+                </label>
+                <input class="field-input" type="text" id="f-name" name="name" placeholder="الاسم الكامل"
+                  autocomplete="name" required />
+                <span class="field-error" id="f-name-err" role="alert">من فضلك ادخل اسمك</span>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="f-phone">
+                  رقم الواتساب <span class="required-star" aria-hidden="true">*</span>
+                </label>
+                <input class="field-input" type="tel" id="f-phone" name="phone" placeholder="01xxxxxxxxx"
+                  autocomplete="tel" required />
+                <span class="field-error" id="f-phone-err" role="alert">رقم مصري صحيح مطلوب (010/011/012/015)</span>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="f-type">
+                  نوع الطلب <span class="required-star" aria-hidden="true">*</span>
+                </label>
+                <select class="field-select" id="f-type" name="type" required>
+                  <option value="" disabled selected>اختر نوع الطلب...</option>
+                  <option value="أثاث">أثاث</option>
+                  <option value="جهاز كهربائي">جهاز كهربائي</option>
+                  <option value="إضاءة">إضاءة</option>
+                  <option value="صنايعي">صنايعي</option>
+                  <option value="أخرى">أخرى</option>
+                </select>
+                <span class="field-error" id="f-type-err" role="alert">من فضلك اختر نوع الطلب</span>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="f-budget">الميزانية التقريبية</label>
+                <select class="field-select" id="f-budget" name="budget">
+                  <option value="" disabled selected>اختر الميزانية...</option>
+                  <option value="أقل من 1000 جنيه">أقل من 1000 جنيه</option>
+                  <option value="1000 - 5000 جنيه">1000 - 5000 جنيه</option>
+                  <option value="5000 - 10000 جنيه">5000 - 10000 جنيه</option>
+                  <option value="أكثر من 10000 جنيه">أكثر من 10000 جنيه</option>
+                </select>
+              </div>
+
+              <div class="field-group full-width">
+                <label class="field-label" for="f-desc">
+                  وصف طلبك <span class="required-star" aria-hidden="true">*</span>
+                </label>
+                <textarea class="field-textarea" id="f-desc" name="desc"
+                  placeholder="اكتب تفاصيل طلبك هنا... مثلاً: محتاج غسالة أوتوماتيك 9 كيلو، ميزانيتي..." rows="4"
+                  required></textarea>
+                <span class="field-error" id="f-desc-err" role="alert">من فضلك اكتب وصف موجز لطلبك</span>
+              </div>
+
+              <div class="field-group full-width">
+                <label class="field-label">
+                  📷 أرفق صورة أو فيديو <span style="font-weight:500;color:var(--text-secondary)">(اختياري)</span>
+                </label>
+                <div class="upload-area" id="upload-area">
+                  <input type="file" id="f-media" name="media" accept="image/*,video/*" multiple />
+                  <div class="upload-icon">📤</div>
+                  <div class="upload-label">اضغط لرفع صورة أو فيديو</div>
+                  <div class="upload-hint">JPG, PNG, MP4 – حجم أقصى 25 ميجا لكل ملف</div>
+                </div>
+                <div class="upload-preview" id="upload-preview"></div>
+              </div>
+
+            </div>
+            <button type="button" class="form-submit-btn" id="form-submit-btn">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="white" aria-hidden="true">
+                <path
+                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+              </svg>
+              أرسل طلبك عبر واتساب ←
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════
+  IMAGE MODAL
+════════════════════════════════════════ -->
+  <div id="img-modal" role="dialog" aria-modal="true" aria-label="عرض صورة المنتج">
+    <div class="modal-inner">
+      <button class="modal-close" id="modal-close-btn" aria-label="إغلاق">✕</button>
+      <img id="modal-img" src="" alt="" />
+      <div class="modal-caption">
+        <div id="modal-title"></div>
+        <a id="modal-wa-btn" href="#" target="_blank" rel="noopener" class="modal-wa-btn">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="white">
+            <path
+              d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+          </svg>
+          تواصل لهذا المنتج
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════
+  FOOTER
+════════════════════════════════════════ -->
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+
+        <div>
+          <div class="footer-logo logo">
+            <span class="logo-main">سكنى <span>|</span> Sakny</span>
+            <span class="logo-tag">مجتمعك في بيتك</span>
+          </div>
+          <p class="footer-about">
+            منصة سكنى هي الوجهة الأولى لسكان المجتمعات العمرانية الجديدة في مصر
+            للحصول على كل ما يحتاجونه لتأثيث وتجهيز منازلهم.
+          </p>
+          <div class="footer-trust">
+            <span class="footer-trust-icon">✅</span>
+            موثوق من أكثر من 1000 ساكن في المجتمعات العمرانية
+          </div>
+          <a href="https://wa.me/201129724884" target="_blank" rel="noopener" class="footer-wa-link">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="white" aria-hidden="true">
+              <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+            </svg>
+            تواصل على واتساب
+          </a>
+        </div>
+
+        <div>
+          <div class="footer-col-title">روابط سريعة</div>
+          <nav class="footer-links" aria-label="روابط التذييل">
+            <a href="#hero">الرئيسية</a>
+            <a href="#categories">تصفح الفئات</a>
+            <a href="#listings">الإعلانات</a>
+            <a href="#request-form-section">اطلب خدمة</a>
+          </nav>
+        </div>
+
+        <div>
+          <div class="footer-col-title">الفئات</div>
+          <nav class="footer-links" aria-label="روابط الفئات">
+            <a href="#categories">🛋️ أثاث المنزل</a>
+            <a href="#categories">🔌 أجهزة كهربائية</a>
+            <a href="#categories">💡 إضاءات حديثة</a>
+            <a href="#categories">🔧 صنايعية وعمال</a>
+          </nav>
+        </div>
+
+      </div>
+      <hr class="footer-divider" />
+      <div class="footer-bottom">
+        <span class="footer-copy">© 2025 سكنى – جميع الحقوق محفوظة</span>
+        <span class="footer-made">صُنع بـ ❤️ لسكان مصر الجديدة</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ════════════════════════════════════════
+  FLOATING WHATSAPP BUTTON
+════════════════════════════════════════ -->
+  <div id="wa-float">
+    <button class="wa-float-btn" onclick="window.open('https://wa.me/201129724884','_blank')"
+      aria-label="تواصل معنا على واتساب">
+      <div class="wa-pulse" aria-hidden="true"></div>
+      <div class="wa-pulse wa-pulse-2" aria-hidden="true"></div>
+      <svg viewBox="0 0 24 24" fill="white" aria-hidden="true">
+        <path
+          d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+      </svg>
+    </button>
+    <div class="wa-tooltip" aria-hidden="true">تواصل معنا الآن</div>
+  </div>
+
+  <!-- ════════════════════════════════════════
+  JAVASCRIPT
+════════════════════════════════════════ -->
+  <script>
+    'use strict';
+
+    /* ── PRODUCT DATA ── */
+    const PRODUCTS = [
+      {
+        id: 1, cat: 'furniture',
+        title: 'غرفة نوم كاملة مستعملة – نظيفة جداً',
+        condition: 'مستعمل', condClass: 'cond-used',
+        price: '8,500 جنيه', location: 'التجمع الخامس',
+        rating: 4, reviews: 12,
+        img: 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=600&q=80'
+      },
+      {
+        id: 2, cat: 'furniture',
+        title: 'طقم صالون جديد – 7 قطع نيو كلاسيك',
+        condition: 'جديد', condClass: 'cond-new',
+        price: '22,000 جنيه', location: '6 أكتوبر',
+        rating: 5, reviews: 8,
+        img: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&q=80'
+      },
+      {
+        id: 3, cat: 'furniture',
+        title: 'مكتبة خشب زان بـ 5 أرفف – تفصيل',
+        condition: 'جديد', condClass: 'cond-new',
+        price: '3,200 جنيه', location: 'الشيخ زايد',
+        rating: 4, reviews: 5,
+        img: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80'
+      },
+      {
+        id: 4, cat: 'furniture',
+        title: 'سرير أطفال مستعمل مع مرتبة',
+        condition: 'مستعمل', condClass: 'cond-used',
+        price: '1,800 جنيه', location: 'مدينة نصر',
+        rating: 3, reviews: 3,
+        img: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&q=80&sat=-30'
+      },
+      {
+        id: 5, cat: 'appliances',
+        title: 'ثلاجة سامسونج نوفروست 450 لتر',
+        condition: 'جديد', condClass: 'cond-new',
+        price: '18,500 جنيه', location: 'التجمع الخامس',
+        rating: 5, reviews: 21,
+        img: 'https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=600&q=80'
+      },
+      {
+        id: 6, cat: 'appliances',
+        title: 'غسالة LG أوتوماتيك 9 كيلو – بها كفالة',
+        condition: 'جديد', condClass: 'cond-new',
+        price: '14,200 جنيه', location: 'العبور',
+        rating: 5, reviews: 17,
+        img: 'https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?w=600&q=80'
+      },
+      {
+        id: 7, cat: 'appliances',
+        title: 'تكييف كارير 1.5 حصان – استعمال سنتين',
+        condition: 'مستعمل', condClass: 'cond-used',
+        price: '6,500 جنيه', location: '6 أكتوبر',
+        rating: 4, reviews: 9,
+        img: 'https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=600&q=80'
+      },
+      {
+        id: 8, cat: 'appliances',
+        title: 'شاشة Samsung 55 بوصة 4K QLED',
+        condition: 'جديد', condClass: 'cond-new',
+        price: '25,000 جنيه', location: 'الشيخ زايد',
+        rating: 5, reviews: 14,
+        img: 'https://images.unsplash.com/photo-1593359677879-a4bb92f4e082?w=600&q=80'
+      },
+      {
+        id: 9, cat: 'lighting',
+        title: 'نجفة LED حديثة – ذهبي وأبيض 80 سم',
+        condition: 'جديد', condClass: 'cond-new',
+        price: '2,400 جنيه', location: 'التجمع الخامس',
+        rating: 4, reviews: 6,
+        img: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80'
+      },
+      {
+        id: 10, cat: 'lighting',
+        title: 'إضاءة ممر LED ذكية – متوافقة Alexa',
+        condition: 'جديد', condClass: 'cond-new',
+        price: '890 جنيه', location: 'العاصمة الإدارية',
+        rating: 4, reviews: 11,
+        img: 'https://images.unsplash.com/photo-1565814329452-e1efa11c5b89?w=600&q=80'
+      },
+      {
+        id: 11, cat: 'workers',
+        title: 'سباك معتمد – كشف وإصلاح فوري',
+        condition: 'خدمة', condClass: 'cond-service',
+        price: 'اتصل للسعر', location: 'التجمع الخامس & الشيخ زايد',
+        rating: 5, reviews: 34,
+        img: 'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=600&q=80'
+      },
+      {
+        id: 12, cat: 'workers',
+        title: 'كهربائي خبرة 10 سنوات – توصيلات وصيانة',
+        condition: 'خدمة', condClass: 'cond-service',
+        price: 'اتصل للسعر', location: 'جميع المجتمعات الجديدة',
+        rating: 5, reviews: 28,
+        img: 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=600&q=80'
+      }
+    ];
+
+    const CAT_LABELS = {
+      furniture: 'أثاث المنزل',
+      appliances: 'أجهزة كهربائية',
+      lighting: 'إضاءات حديثة',
+      workers: 'صنايعية وعمال'
+    };
+
+    /* ── STATE ── */
+    let activeFilter = 'all';
+    let searchQuery = '';
+    let searchTimer = null;
+
+    /* ── WHATSAPP URL BUILDER ── */
+    function buildWhatsAppURL(data) {
+      const base = 'https://wa.me/201129724884?text=';
+      let msg = 'مرحباً!\n';
+      if (data.greeting) msg += data.greeting + '\n';
+      if (data.item) msg += 'المنتج/الخدمة: ' + data.item + '\n';
+      if (data.price) msg += 'السعر: ' + data.price + '\n';
+      if (data.location) msg += 'الموقع: ' + data.location + '\n';
+      if (data.category) msg += 'الفئة: ' + data.category + '\n';
+      if (data.extra) msg += data.extra;
+      return base + encodeURIComponent(msg.trim());
+    }
+
+    /* ── STAR RENDERER ── */
+    function renderStars(rating) {
+      let stars = '';
+      for (let i = 1; i <= 5; i++) {
+        stars += i <= rating ? '★' : '☆';
+      }
+      return stars;
+    }
+
+    /* ── CARD HTML ── */
+    function cardHTML(p) {
+      const catLabel = CAT_LABELS[p.cat] || p.cat;
+      const waURL = buildWhatsAppURL({
+        greeting: 'أنا مهتم بهذا العرض من منصة سكنى',
+        item: p.title,
+        price: p.price,
+        location: p.location,
+        category: catLabel
+      });
+      const priceHTML = p.price === 'اتصل للسعر'
+        ? `<span class="price-call">📞 ${p.price}</span>`
+        : `<span class="listing-price">${p.price}</span>`;
+
+      return `
+      <article class="listing-card" data-cat="${p.cat}" data-title="${p.title}" data-location="${p.location}">
+        <div class="listing-img" data-img="${p.img}" data-product-title="${p.title}" data-wa-url="${waURL}">
+          <div class="listing-img-inner ${p.cat}" role="img" aria-label="${p.title}">
+            <img src="${p.img}" alt="${p.title}" loading="lazy"
+                 onerror="this.parentElement.innerHTML='<span style=font-size:48px>${p.cat === 'furniture' ? '🛋️' : p.cat === 'appliances' ? '🔌' : p.cat === 'lighting' ? '💡' : '🔧'}</span>'" />
+          </div>
+          <span class="listing-cond-badge ${p.condClass}">${p.condition}</span>
+          <div class="img-view-overlay">
+            <button class="img-view-btn view-img-btn" aria-label="عرض صورة ${p.title}">
+              🔍 عرض الصورة
+            </button>
+          </div>
+        </div>
+        <div class="listing-body">
+          <h3 class="listing-title">${p.title}</h3>
+          <div class="listing-meta">
+            <span class="cat-pill ${p.cat}">${catLabel}</span>
+          </div>
+          <div class="listing-meta">
+            <span class="listing-location">📍 ${p.location}</span>
+          </div>
+          <div class="listing-meta">
+            <span class="listing-stars" aria-label="التقييم: ${p.rating} من 5">${renderStars(p.rating)}</span>
+            <span class="listing-rating">(${p.reviews})</span>
+          </div>
+          ${priceHTML}
+        </div>
+        <button class="wa-card-btn"
+                data-product="${p.title}"
+                data-price="${p.price}"
+                data-category="${catLabel}"
+                data-img="${p.img}"
+                data-url="${waURL}"
+                aria-label="تواصل عبر واتساب بخصوص ${p.title}">
+          <svg viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          تواصل عبر واتساب
+        </button>
+      </article>
+    `;
+    }
+
+    /* ── RENDER LISTINGS ── */
+    function renderListings() {
+      const grid = document.getElementById('listings-grid');
+      const titleEl = document.getElementById('listings-title');
+      const countEl = document.getElementById('result-count');
+      const q = searchQuery.trim().toLowerCase();
+
+      let filtered = PRODUCTS.filter(p => {
+        const matchCat = activeFilter === 'all' || p.cat === activeFilter;
+        const matchQ = !q ||
+          p.title.toLowerCase().includes(q) ||
+          p.location.toLowerCase().includes(q) ||
+          CAT_LABELS[p.cat].toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      // Title
+      if (activeFilter === 'all') {
+        titleEl.textContent = q ? `نتائج البحث عن "${searchQuery}"` : 'جميع الإعلانات';
+      } else {
+        titleEl.textContent = CAT_LABELS[activeFilter] || 'الإعلانات';
+      }
+
+      // Transition
+      grid.classList.remove('visible');
+      grid.classList.add('transitioning');
+
+      setTimeout(() => {
+        if (filtered.length === 0) {
+          const waURL = buildWhatsAppURL({
+            greeting: 'مش لاقي اللي محتاجه',
+            item: searchQuery || 'طلب مخصص',
+            extra: 'ممكن تساعدني؟'
+          });
+          grid.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">🔍</div>
+            <div class="empty-title">لم نجد نتائج لـ "${searchQuery || activeFilter}"</div>
+            <div class="empty-sub">جرب البحث بكلمات مختلفة أو اطلب خدمة مخصصة</div>
+            <a href="${waURL}" target="_blank" rel="noopener" class="btn-primary" style="display:inline-flex; margin: 0 auto;">
+              اطلبها على واتساب ←
+            </a>
+          </div>
+        `;
+        } else {
+          grid.innerHTML = filtered.map(cardHTML).join('');
+          // Re-attach WA button listeners
+          grid.querySelectorAll('.wa-card-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              window.open(btn.dataset.url, '_blank');
+            });
+          });
+        }
+
+        countEl.textContent = filtered.length > 0
+          ? `عرض ${filtered.length} من ${PRODUCTS.length} إعلان`
+          : '';
+
+        grid.classList.remove('transitioning');
+        grid.classList.add('visible');
+      }, 180);
+    }
+
+    /* ── CATEGORY FILTER ── */
+    function initCategoryFilter() {
+      document.querySelectorAll('.cat-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const cat = card.dataset.cat;
+          activeFilter = activeFilter === cat ? 'all' : cat;
+
+          document.querySelectorAll('.cat-card').forEach(c => {
+            c.classList.remove('active');
+            c.setAttribute('aria-pressed', 'false');
+          });
+          if (activeFilter !== 'all') {
+            card.classList.add('active');
+            card.setAttribute('aria-pressed', 'true');
+          }
+
+          // Scroll to listings
+          document.getElementById('listings').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          renderListings();
+        });
+      });
+
+      // Desktop nav filter links
+      document.querySelectorAll('[data-filter]').forEach(link => {
+        link.addEventListener('click', e => {
+          const cat = link.dataset.filter;
+          if (cat) {
+            activeFilter = cat;
+            document.querySelectorAll('.cat-card').forEach(c => {
+              c.classList.toggle('active', c.dataset.cat === cat);
+              c.setAttribute('aria-pressed', c.dataset.cat === cat ? 'true' : 'false');
+            });
+            renderListings();
+          }
+        });
+      });
+    }
+
+    /* ── SEARCH ── */
+    function initSearch() {
+      function handleSearch(val) {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => {
+          searchQuery = val;
+          renderListings();
+        }, 300);
+      }
+
+      const mainSearch = document.getElementById('main-search');
+      const mobileSearch = document.getElementById('mobile-search');
+
+      mainSearch.addEventListener('input', e => handleSearch(e.target.value));
+      mobileSearch.addEventListener('input', e => {
+        mainSearch.value = e.target.value;
+        handleSearch(e.target.value);
+      });
+    }
+
+    /* ── MOBILE DRAWER ── */
+    function initDrawer() {
+      const hamburger = document.getElementById('hamburger-btn');
+      const backdrop = document.getElementById('drawer-backdrop');
+      const drawer = document.getElementById('mobile-drawer');
+      const closeBtn = document.getElementById('drawer-close-btn');
+      let focusable = [];
+
+      function openDrawer() {
+        drawer.classList.add('open');
+        backdrop.classList.add('active');
+        hamburger.classList.add('open');
+        hamburger.setAttribute('aria-expanded', 'true');
+        drawer.setAttribute('aria-hidden', 'false');
+        backdrop.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        closeBtn.focus();
+        // Trap focus
+        focusable = Array.from(drawer.querySelectorAll('a, button, [tabindex]:not([tabindex="-1"])'));
+      }
+
+      function closeDrawer() {
+        drawer.classList.remove('open');
+        backdrop.classList.remove('active');
+        hamburger.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+        drawer.setAttribute('aria-hidden', 'true');
+        backdrop.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        hamburger.focus();
+      }
+
+      hamburger.addEventListener('click', openDrawer);
+      backdrop.addEventListener('click', closeDrawer);
+      closeBtn.addEventListener('click', closeDrawer);
+
+      drawer.querySelectorAll('.drawer-link').forEach(link => {
+        link.addEventListener('click', () => {
+          const cat = link.dataset.filter;
+          if (cat) {
+            activeFilter = cat;
+            document.querySelectorAll('.cat-card').forEach(c => {
+              c.classList.toggle('active', c.dataset.cat === cat);
+              c.setAttribute('aria-pressed', c.dataset.cat === cat ? 'true' : 'false');
+            });
+            renderListings();
+          }
+          closeDrawer();
+        });
+      });
+
+      // Focus trap
+      drawer.addEventListener('keydown', e => {
+        if (e.key !== 'Tab') return;
+        if (focusable.length === 0) return;
+        const first = focusable[0], last = focusable[focusable.length - 1];
+        if (e.shiftKey) {
+          if (document.activeElement === first) { e.preventDefault(); last.focus(); }
+        } else {
+          if (document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
+      });
+
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && drawer.classList.contains('open')) closeDrawer();
+      });
+    }
+
+    /* ── STICKY HEADER ── */
+    function initStickyHeader() {
+      const header = document.getElementById('site-header');
+      window.addEventListener('scroll', () => {
+        header.classList.toggle('scrolled', window.scrollY > 80);
+      }, { passive: true });
+    }
+
+    /* ── FORM VALIDATION & SUBMIT ── */
+    function initForm() {
+      const phoneRegex = /^(010|011|012|015)\d{8}$/;
+
+      function setError(id, errId, show) {
+        const el = document.getElementById(id);
+        const err = document.getElementById(errId);
+        el.classList.toggle('error', show);
+        err.classList.toggle('show', show);
+        return !show;
+      }
+
+      function validate() {
+        const name = document.getElementById('f-name').value.trim();
+        const phone = document.getElementById('f-phone').value.trim().replace(/\s/g, '');
+        const type = document.getElementById('f-type').value;
+        const desc = document.getElementById('f-desc').value.trim();
+
+        let valid = true;
+        valid = setError('f-name', 'f-name-err', !name) && valid;
+        valid = setError('f-phone', 'f-phone-err', !phoneRegex.test(phone)) && valid;
+        valid = setError('f-type', 'f-type-err', !type) && valid;
+        valid = setError('f-desc', 'f-desc-err', desc.length < 5) && valid;
+
+        return valid;
+      }
+
+      // Live validation on blur
+      ['f-name', 'f-phone', 'f-type', 'f-desc'].forEach(id => {
+        const el = document.getElementById(id);
+        const errId = id + '-err';
+        el.addEventListener('blur', () => {
+          if (id === 'f-name') setError(id, errId, !el.value.trim());
+          if (id === 'f-phone') setError(id, errId, !phoneRegex.test(el.value.trim().replace(/\s/g, '')));
+          if (id === 'f-type') setError(id, errId, !el.value);
+          if (id === 'f-desc') setError(id, errId, el.value.trim().length < 5);
+        });
+      });
+
+      document.getElementById('form-submit-btn').addEventListener('click', () => {
+        if (!validate()) {
+          // Scroll to first error
+          const firstError = document.querySelector('.field-input.error, .field-select.error, .field-textarea.error');
+          if (firstError) firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+
+        const btn = document.getElementById('form-submit-btn');
+        btn.classList.add('loading');
+
+        const name = document.getElementById('f-name').value.trim();
+        const phone = document.getElementById('f-phone').value.trim();
+        const type = document.getElementById('f-type').value;
+        const desc = document.getElementById('f-desc').value.trim();
+        const budget = document.getElementById('f-budget').value;
+
+        const msg = `مرحباً! طلب جديد من منصة سكنى 🏠\n` +
+          `الاسم: ${name}\n` +
+          `رقم التواصل: ${phone}\n` +
+          `نوع الطلب: ${type}\n` +
+          `وصف الطلب: ${desc}\n` +
+          (budget ? `الميزانية: ${budget}\n` : '') +
+          `\nشكراً ✅`;
+
+        const url = 'https://wa.me/201129724884?text=' + encodeURIComponent(msg);
+
+        setTimeout(() => {
+          btn.classList.remove('loading');
+          window.open(url, '_blank');
+        }, 600);
+      });
+    }
+
+    /* ── INIT ── */
+    document.addEventListener('DOMContentLoaded', () => {
+      renderListings();
+      initCategoryFilter();
+      initSearch();
+      initDrawer();
+      initStickyHeader();
+      initForm();
+    });
+  </script>
+
+</body>
+
+</html>
